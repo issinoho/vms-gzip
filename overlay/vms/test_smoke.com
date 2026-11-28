@@ -102,6 +102,43 @@ $   write sys$output "FAIL PIPE: ""little longer"" not found after gzip -c | gzi
 $   fail == fail + 1
 $ endif
 $!
+$! Names that lead out of the directory through VMS syntax or a logical name
+$! must give ordinary files in it.  SMKLOG is the directory above, SMKFILE a
+$! file there.
+$ create/directory [.esc]
+$ esc_top = f$environment("DEFAULT")
+$ define/process/nolog SMKLOG 'esc_top'
+$ define/process/nolog SMKFILE 'esc_top'smkesc.txt
+$ set default [.esc]
+$ copy/nolog [-]ref.txt []^[-^]smkesc.txt
+$ gzip "./[-]smkesc.txt"
+$ rename/nolog *.gz;* x.gz
+$ gzip "-dN" "x.gz"
+$ set default [-]
+$ call check NAME-BRACKET "f$search(""smkesc.txt"") .eqs. """" .and. f$search(""[.esc]^[-^]smkesc.txt"") .nes. """""
+$ if f$search("smkesc.txt") .nes. "" then delete/nolog smkesc.txt;*
+$ delete/nolog [.esc]*.*;*
+$ set default [.esc]
+$ copy/nolog [-]ref.txt []SMKLOG^:smkesc.txt
+$ gzip "./SMKLOG:smkesc.txt"
+$ rename/nolog *.gz;* x.gz
+$ gzip "-dN" "x.gz"
+$ set default [-]
+$ call check NAME-DEVICE "f$search(""smkesc.txt"") .eqs. """" .and. f$search(""[.esc]SMKLOG^:smkesc.txt"") .nes. """""
+$ if f$search("smkesc.txt") .nes. "" then delete/nolog smkesc.txt;*
+$ delete/nolog [.esc]*.*;*
+$ set default [.esc]
+$ copy/nolog [-]ref.txt []SMKFILE.
+$ gzip "./SMKFILE"
+$ rename/nolog *.gz;* x.gz
+$ gzip "-dN" "x.gz"
+$ set default [-]
+$ call check NAME-LOGFILE "f$search(""smkesc.txt"") .eqs. """" .and. f$search(""[.esc]SMKFILE."") .nes. """""
+$ if f$search("smkesc.txt") .nes. "" then delete/nolog smkesc.txt;*
+$ delete/nolog [.esc]*.*;*
+$ deassign/process SMKLOG
+$ deassign/process SMKFILE
+$!
 $! Under DCL a failure must have error severity, so ON ERROR and
 $! IF .NOT. $STATUS see it.
 $ define/user sys$output nl:

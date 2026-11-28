@@ -5,3 +5,4 @@
 0004-gzip-open-directory-vms.patch
 0005-stdio-fwrite-records-vms.patch
 0006-gzip-program-name-vms.patch
+0007-stored-name-vms-syntax-logicals.patch

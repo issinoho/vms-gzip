@@ -18,6 +18,14 @@ with the tarball into `staging/`, which is pushed to a VMS node and built there 
 
 ## Status
 
+> **Security:** use v1.15-vms3 or later for `gzip -dN` on files you do not trust. Earlier kits (v1.15-vms1 and vms2) could be made to write
+> outside the current directory on OpenVMS, through a name in VMS syntax or one whose first
+> part is a logical name. **The IA64 kit (v1.15-vms1) has no fix yet** (its build node is unavailable).
+
+**v1.15-vms3** is for x86-64 and Alpha (one patch level for both); the table and the Alpha notes
+below are for vms1 and vms2. In vms3 the smoke test has 28 checks (the three new ones fail with vms1) and passes
+28/28 on both, also on the installed kits (`V1.15-0E3`).
+
 | Step | IA64 (V8.4-2L3) | x86-64 (E9.2-4) | Alpha (V8.4-2L2) |
 |------|-----------------|-----------------|------------------|
 | Build (`tools/build.sh`) | clean | clean | no errors (see below) |
@@ -68,6 +76,7 @@ tools/vms_configure.sh <node>                  # once per upstream release: conf
 | `0004-gzip-open-directory-vms` | `-r`: the C RTL cannot `open()` a directory; VMS-syntax directories (`[.dir]`) list VMS-form names |
 | `0005-stdio-fwrite-records-vms` + `vms/vms_fwrite.c` | each `fwrite()` item became a record on record-oriented output |
 | `0006-gzip-program-name-vms` | messages said `GZIP.EXE:`; now `gzip:` (and `gunzip`/`zcat` images work by name) |
+| `0007-stored-name-vms-syntax-logicals` + `vms/vms_name.c` | `-N`: a stored name in VMS syntax or that is a logical name led out of the directory |
 | `NO_SIZE_CHECK` (`ccflags.txt`) | `st_size` of a record file counts record overhead, so every text file warned "file size changed while zipping" |
 | `vms/vms_crtl_init.c` | DECC$ features: ODS-5 names, Unix name reporting, argument case |
 

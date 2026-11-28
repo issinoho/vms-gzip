@@ -1,0 +1,31 @@
+Subject: gzip.c: the stored name in VMS syntax or via a logical name
+
+A name whose first component is in VMS syntax or is a logical name leads out
+of the working directory on OpenVMS, although it is neither absolute nor has
+"..".  Put "./" in front (vms/vms_name.c), so that the C RTL takes it as an ordinary name.
+With -N the name comes from the compressed file.  Only when no directory of the
+input file comes before it: after a slash it is literal anyway.
+
+--- a/gzip.c	2026-11-28 22:41:32.980290467 +0000
++++ b/gzip.c	2026-11-28 22:41:32.980532432 +0000
+@@ -1702,6 +1702,20 @@
+                   updcrc ((uch *) base, p - base);
+                 p = gzip_base_name (base);
+                 memmove (base, p, strlen (p) + 1);
++#ifdef __VMS
++                if (!list && base == ofname)
++                  {
++                    extern char *vms_literal_name (char const *);
++                    char *literal = vms_literal_name (base);
++                    if (literal)
++                      {
++                        if (strlen (literal) >= sizeof ofname)
++                          gzip_error ("corrupted input -- file name too large");
++                        strcpy (base, literal);
++                        free (literal);
++                      }
++                  }
++#endif
+                 /* If necessary, adapt the name to local OS conventions: */
+                 if (!list) {
+                    MAKE_LEGAL_NAME(base);

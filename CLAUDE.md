@@ -30,8 +30,8 @@ describes the workflow and design. This file covers the rules and the pitfalls.
   to the work directory). `vms.sh` is vms-grep's (it retries a command that never started).
 - DCL: compare architecture names with `.EQS.`, never `.EQ.` (integer compare: every name
   equals every other). `build.com` upper-cases `F$GETSYI("ARCH_NAME")` and accepts ALPHA.
-- The AXPVMS kit has its own README (`README_AXPVMS.VMS`). Patch level 2 is the Alpha kit;
-  the x86-64 and IA64 kits stay on 1.
+- The AXPVMS kit has its own README (`README_AXPVMS.VMS`). One patch level for
+  x86-64 and Alpha since 1.15-vms3 (vms1 was x86-64 and IA64, vms2 Alpha).
 - Floating point: `ccflags.txt` already has `/FLOAT=IEEE_FLOAT/IEEE_MODE=DENORM_RESULTS`
   for every architecture.
 - No assembly: `ASMV`/`match.S` is only for MS-DOS (`tailor.h`), the `dfltcc.c` inline

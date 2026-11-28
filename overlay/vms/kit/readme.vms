@@ -85,3 +85,10 @@ EXTENDED.  Quote options with capitals (such as "-S" and "-N"), use the
 long forms, or start the procedure with
 
     $ SET PROCESS/PARSE_STYLE=EXTENDED
+
+Names from outside
+------------------
+A name that comes from a compressed file (-N) and whose first part is in VMS syntax
+([-]x, DEV:x) or is a logical name (x/y where X is a logical name) would
+lead out of the current directory.  Such a name gets "./" in front, so it
+gives an ordinary file there.  A name you give is used as it is.
