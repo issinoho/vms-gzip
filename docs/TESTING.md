@@ -32,6 +32,11 @@ no files, startup procedure or GZIP$ROOT behind).
 
 Alpha (V8.4-2L2, 2026-11-15): 25/25 from the build tree, and 25/25 from the installed kit (install check passed).
 
+IA64, 1.15-vms3 (V8.4-2L3, 2026-11-29): 28/28 from the build tree and from the installed kit (install check passed).
+For the name escape, `gzip -dN` of a file whose stored name is a logical name was run with both images: the vms1 image
+wrote to the file the logical names, vms3 wrote an ordinary file in the current directory; an ordinary name landed there
+with both. The 84-case test was not run on IA64.
+
 ## Manual checks on the Alpha
 
 - A 4.4 MB BACKUP save set (fixed 32256-byte records): `gzip -k`, `gzip -l`, `gzip -d`,

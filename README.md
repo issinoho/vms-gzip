@@ -20,11 +20,11 @@ with the tarball into `staging/`, which is pushed to a VMS node and built there 
 
 > **Security:** use v1.15-vms3 or later for `gzip -dN` on files you do not trust. Earlier kits (v1.15-vms1 and vms2) could be made to write
 > outside the current directory on OpenVMS, through a name in VMS syntax or one whose first
-> part is a logical name. **The IA64 kit (v1.15-vms1) has no fix yet** (its build node is unavailable).
+> part is a logical name. The IA64 kit of vms3 was added on 29 November 2026.
 
-**v1.15-vms3** is for x86-64 and Alpha (one patch level for both); the table and the Alpha notes
+**v1.15-vms3** is for IA64, x86-64 and Alpha (one patch level for all); the table and the Alpha notes
 below are for vms1 and vms2. In vms3 the smoke test has 28 checks (the three new ones fail with vms1) and passes
-28/28 on both, also on the installed kits (`V1.15-0E3`).
+28/28 on all three, also on the installed kits (`V1.15-0E3`).
 
 | Step | IA64 (V8.4-2L3) | x86-64 (E9.2-4) | Alpha (V8.4-2L2) |
 |------|-----------------|-----------------|------------------|
@@ -33,7 +33,7 @@ below are for vms1 and vms2. In vms3 the smoke test has 28 checks (the three new
 | PCSI kit `ISSINOHO <base> GZIP V1.15-0E1` (`tools/kit.sh`) | built | built | built (V1.15-0E2) |
 | Install check (`tools/installcheck.sh`): install, smoke 25/25, clean removal | pass | pass | pass |
 
-**Alpha (v1.15-vms2, a dedicated Alpha release; IA64 and x86-64 stay on vms1):** built on
+**Alpha (v1.15-vms2, a dedicated Alpha release, replaced by vms3):** built on
 OpenVMS Alpha V8.4-2L2 with VSI C V7.4-002 (about 47 `%CC-I-QUESTCOMPARE` and 2 `QUESTCOMPARE1`
 informational messages; five `%CC-W-UNSUPCONVSPEC` in `gzip.c` for `%ju` and `%*jd`, which a
 probe checked up to the 64-bit limits and `gzip -l` matched Linux gzip); DCL smoke test 25/25;
